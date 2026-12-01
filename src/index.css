@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,7 +12,178 @@
     @apply font-sans text-ink-700 antialiased;
   }
   ::selection {
-    @apply bg-primary-200 text-primary-900;
+    background: #e9def4;
+    color: #5d3f75;
+  }
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 4% 12%, rgb(248 223 235 / 38%), transparent 30rem),
+    radial-gradient(ellipse at 98% 38%, rgb(223 237 248 / 38%), transparent 32rem),
+    #fcfbfd;
+}
+
+.rainbow-soft-banner {
+  background: linear-gradient(112deg, #f9e0ec 0%, #f0e2f6 48%, #deeffa 100%);
+}
+
+.rainbow-soft-strip {
+  background: linear-gradient(90deg, #efb8d2 0%, #d8c0e8 52%, #b9d8ee 100%);
+}
+
+.bubble-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-bubble {
+  position: absolute;
+  display: block;
+  width: 25rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 25%, rgb(255 255 255 / 76%), transparent 25%),
+    radial-gradient(circle at 70% 76%, rgb(185 216 238 / 30%), transparent 58%),
+    rgb(233 222 244 / 24%);
+  box-shadow:
+    inset -18px -24px 48px rgb(146 118 181 / 9%),
+    inset 14px 16px 42px rgb(255 255 255 / 36%),
+    0 16px 60px rgb(126 99 155 / 8%);
+  will-change: transform;
+}
+
+.background-bubble--pink {
+  top: 10%;
+  left: -9rem;
+  animation: bubble-drift-one 6.75s ease-in-out infinite alternate;
+}
+
+.background-bubble--purple {
+  top: 43%;
+  right: -13rem;
+  width: 32rem;
+  background:
+    radial-gradient(circle at 31% 25%, rgb(255 255 255 / 76%), transparent 25%),
+    radial-gradient(circle at 70% 76%, rgb(216 192 232 / 34%), transparent 58%),
+    rgb(216 192 232 / 24%);
+  animation: bubble-drift-two 8s ease-in-out infinite alternate;
+}
+
+.background-bubble--blue {
+  top: 72%;
+  left: 17%;
+  width: 21rem;
+  background:
+    radial-gradient(circle at 31% 25%, rgb(255 255 255 / 76%), transparent 25%),
+    radial-gradient(circle at 70% 76%, rgb(185 216 238 / 34%), transparent 58%),
+    rgb(185 216 238 / 24%);
+  animation: bubble-drift-three 7.25s ease-in-out infinite alternate;
+}
+
+.background-bubble--lilac {
+  top: 112%;
+  right: 12%;
+  width: 28rem;
+  animation: bubble-drift-one 8.75s ease-in-out -3s infinite alternate-reverse;
+}
+
+.background-sparkle {
+  position: absolute;
+  display: block;
+  width: 3rem;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #f3bdd4, #c8b3e3 55%, #b5d8ef);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 4px 12px rgb(126 99 155 / 18%));
+  will-change: transform, opacity;
+}
+
+.background-sparkle--pink {
+  top: 27%;
+  left: 18%;
+  animation: sparkle-float 2.4s ease-in-out infinite;
+}
+
+.background-sparkle--purple {
+  top: 56%;
+  right: 15%;
+  width: 3.5rem;
+  background: linear-gradient(145deg, #d8c3ed, #bba7db 60%, #edc5e0);
+  animation: sparkle-float 2s ease-in-out -0.8s infinite;
+}
+
+.background-sparkle--blue {
+  top: 84%;
+  left: 67%;
+  width: 2.75rem;
+  background: linear-gradient(145deg, #c5e2f2, #a9cce9 60%, #d7c6ec);
+  animation: sparkle-float 2.2s ease-in-out -1.3s infinite;
+}
+
+.background-sparkle--lilac {
+  top: 108%;
+  left: 8%;
+  width: 3.25rem;
+  background: linear-gradient(145deg, #edc4df, #d2bce9 60%, #c1dff0);
+  animation: sparkle-float 2.6s ease-in-out -0.5s infinite;
+}
+
+@keyframes bubble-drift-one {
+  from { transform: translate3d(-2rem, -1rem, 0) scale(.96); }
+  to { transform: translate3d(5rem, 4rem, 0) scale(1.06); }
+}
+
+@keyframes bubble-drift-two {
+  from { transform: translate3d(1rem, 2rem, 0) scale(1.04); }
+  to { transform: translate3d(-5rem, -4rem, 0) scale(.94); }
+}
+
+@keyframes bubble-drift-three {
+  from { transform: translate3d(-2rem, 1rem, 0) scale(.94); }
+  to { transform: translate3d(6rem, -4rem, 0) scale(1.08); }
+}
+
+@keyframes sparkle-float {
+  0%, 100% { opacity: .42; transform: translate3d(0, 0, 0) rotate(0) scale(.72); }
+  50% { opacity: .9; transform: translate3d(0, -1.5rem, 0) rotate(45deg) scale(1); }
+}
+
+@media (max-width: 640px) {
+  .background-bubble {
+    width: 19rem;
+  }
+
+  .background-bubble--purple {
+    width: 23rem;
+  }
+
+  .background-bubble--blue {
+    width: 16rem;
+  }
+
+  .background-bubble--lilac {
+    width: 21rem;
+  }
+
+  .background-sparkle {
+    width: 2.5rem;
+  }
+
+  .background-sparkle--purple {
+    width: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-bubble,
+  .background-sparkle {
+    animation: none;
   }
 }
 
